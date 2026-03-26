@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotsioonide tuvastamine</title>
+    
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    <script defer src="script.js"></script>
+    
+    <style>
+        /* Tume režiim ja sujuvad üleminekud (Плавная смена фона) */
+        body {
+            margin: 0; padding: 20px; font-family: 'Segoe UI', sans-serif;
+            display: flex; flex-direction: column; align-items: center;
+            transition: background-color 0.5s ease;
+            background-color: #2c3e50; color: white;
+        }
+
+        /* LINGI PORTFOOLIO PEALEHELE (Ссылка на главную страницу портфолио) */
+        .portfolio-link {
+            position: absolute; top: 20px; left: 20px;
+            color: white; text-decoration: none; font-weight: bold;
+            background: rgba(0,0,0,0.5); padding: 10px 15px; border-radius: 8px;
+        }
+        .portfolio-link:hover { background: rgba(0,0,0,0.8); }
+
+        .video-container {
+            position: relative; margin-top: 20px;
+            border-radius: 15px; overflow: hidden;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5); /* LISAFUNKTSIOON 2: Kuma (Свечение) */
+            transition: box-shadow 0.5s ease;
+        }
+
+        video, canvas { position: absolute; top: 0; left: 0; }
+        video { position: relative; } /* Video määrab konteineri suuruse */
+
+        /* LISAFUNKTSIOON 3: Statistika paneel (Панель статистики эмоций) */
+        .stats-panel {
+            margin-top: 20px; background: rgba(255,255,255,0.1);
+            padding: 20px; border-radius: 15px; width: 720px;
+            display: flex; justify-content: space-between;
+        }
+        .stat-item { text-align: center; font-size: 1.2rem; }
+        
+        /* LISAFUNKTSIOON 4: Pildistamise nupp (Кнопка создания фото) */
+        .snap-btn {
+            margin-top: 20px; padding: 15px 30px; font-size: 1.2rem;
+            background: #e74c3c; color: white; border: none; border-radius: 25px;
+            cursor: pointer; font-weight: bold;
+        }
+        .snap-btn:hover { background: #c0392b; }
+
+        #loader { font-size: 1.5rem; color: #f1c40f; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <a href="../index.html" class="portfolio-link">⬅ Tagasi portfooliosse</a>
+
+    <h1>Emotsioonide tuvastamine AI abil</h1>
+    <div id="loader">Laen tehisintellekti mudeleid... Palun oota! (Загрузка ИИ...)</div>
+
+    <div class="video-container" id="vid-container" style="display: none;">
+        <video id="video" width="720" height="560" autoplay muted></video>
+        <canvas id="overlay"></canvas>
+    </div>
+
+    <div class="stats-panel" id="stats" style="display: none;">
+        <div class="stat-item">Rõõm: <br><span id="val-happy">0</span>%</div>
+        <div class="stat-item">Kurbus: <br><span id="val-sad">0</span>%</div>
+        <div class="stat-item">Viha: <br><span id="val-angry">0</span>%</div>
+        <div class="stat-item">Neutraalne: <br><span id="val-neutral">0</span>%</div>
+    </div>
+
+    <button class="snap-btn" id="snap-btn" style="display: none;">📸 Tee pilti!</button>
+
+</body>
+</html>
